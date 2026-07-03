@@ -1,0 +1,29 @@
+import { DataTypes } from "sequelize";
+import sequelize from "../db.js";
+
+const Usuario = sequelize.define(
+  "Usuario",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    nome: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    senha_hash: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+  },
+  {
+    tableName: "usuario",
+    timestamps: true,
+    createdAt: "created_at",
+    updatedAt: false,
+  }
+);
+
+export default Usuario;
